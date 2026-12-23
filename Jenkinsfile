@@ -1,23 +1,36 @@
-pipeline {
-    agent any
+pipeline
+{
+  agent any 
+  
+     stages
+       {
+         stage('Checkout'){
+           steps {
+                   echo 'Downloading the  resources from github'
+                   checkout scm
+               }
+         } 
+           stage('Check java'){
+           steps {
+                   sh 'java --version'
+                   sh  'javac --version'
+               }
+         }
+          stage('Compile java code'){
+           steps {
+                   echo 'Compiling java  hello app'
+                   sh  'javac Hello.java'
+               }
+         }
 
-    stages {
-        stage('build') {
-            steps {
-               echo "building the applocation ..."
-            }
-        }
+          stage('run java code'){
+           steps {
+                   echo 'Executing java  hello app'
+                   sh  'java Hello'
+               }
+           }
+         
+       }
+  
 
-     stage('test') {
-            steps {
-                echo 'Hello Testing Jenkins Applications ... '
-            }
-        }
-
-     stage('deploy') {
-            steps {
-                echo 'Hello Deploy Node application ... '
-            }
-        }
-    }
 }
