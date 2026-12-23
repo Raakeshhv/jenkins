@@ -19,7 +19,7 @@ pipeline
           stage('Compile java code'){
            steps {
                    echo 'Compiling java  hello app'
-                   sh  'javac Hello.java'
+                   sh  'javac hello.java'
                }
          }
 
