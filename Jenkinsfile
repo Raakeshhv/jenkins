@@ -26,7 +26,7 @@ pipeline
           stage('run java code'){
            steps {
                    echo 'Executing java  hello app'
-                   sh  'java Hello'
+                   sh  'java hello'
                }
            }
          
